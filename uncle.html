@@ -1,0 +1,893 @@
+
+<!-- Twins CLOTHING - FULL UPGRADED VERSION -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fasion.com</title>
+
+<style>
+:root{
+--brown:#3e2c23;
+--cream:#f8f5f0;
+--gold:#c9a66b;
+--white:#fff;
+--shadow:0 12px 30px rgba(0,0,0,.12);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:var(--cream);
+color:var(--brown);
+overflow-x:hidden;
+}
+
+/* NAVBAR */
+nav{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 7%;
+background:rgba(248,245,240,.92);
+backdrop-filter:blur(10px);
+z-index:1000;
+box-shadow:0 4px 15px rgba(0,0,0,.05);
+}
+
+.logo{
+font-family:'Playfair Display',serif;
+font-size:32px;
+font-weight:700;
+letter-spacing:2px;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:25px;
+}
+
+nav a{
+text-decoration:none;
+color:var(--brown);
+font-size:14px;
+font-weight:500;
+}
+
+nav a:hover{
+color:var(--gold);
+}
+
+.cart-btn{
+background:var(--brown);
+color:#fff;
+border:none;
+padding:10px 18px;
+border-radius:30px;
+cursor:pointer;
+}
+
+/* HERO */
+.hero{
+margin-top:78px;
+height:100vh;
+position:relative;
+overflow:hidden;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+color:#fff;
+}
+
+.slide{
+position:absolute;
+inset:0;
+background-size:cover;
+background-position:center;
+opacity:0;
+transition:1s;
+}
+
+.slide.active{
+opacity:1;
+}
+
+.slide::after{
+content:"";
+position:absolute;
+inset:0;
+background:rgba(0,0,0,.45);
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+}
+
+.hero h1{
+font-family:'Playfair Display',serif;
+font-size:70px;
+}
+
+.hero p{
+margin-top:10px;
+font-size:18px;
+}
+
+.hero button{
+margin-top:20px;
+padding:14px 35px;
+border:none;
+background:var(--brown);
+color:#fff;
+border-radius:30px;
+cursor:pointer;
+}
+
+/* TITLES */
+.title{
+text-align:center;
+padding:70px 20px 20px;
+}
+
+.title h2{
+font-family:'Playfair Display',serif;
+font-size:42px;
+}
+
+/* PRODUCTS */
+.products{
+padding:20px 7% 80px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:25px;
+}
+
+.card{
+background:#fff;
+border-radius:18px;
+overflow:hidden;
+box-shadow:var(--shadow);
+transition:.4s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card img{
+width:100%;
+height:300px;
+object-fit:cover;
+}
+
+.info{
+padding:20px;
+text-align:center;
+}
+
+.info h3{
+font-family:'Playfair Display',serif;
+font-size:24px;
+}
+
+.price{
+margin:10px 0;
+font-size:20px;
+font-weight:600;
+}
+
+.info button{
+width:100%;
+padding:12px;
+border:none;
+background:var(--brown);
+color:#fff;
+border-radius:30px;
+cursor:pointer;
+}
+
+/* CART */
+.cart{
+position:fixed;
+top:0;
+right:-420px;
+width:400px;
+height:100%;
+background:#fff;
+box-shadow:-10px 0 25px rgba(0,0,0,.15);
+padding:25px;
+transition:.5s;
+z-index:3000;
+overflow-y:auto;
+}
+
+.cart.show{
+right:0;
+}
+
+.close{
+float:right;
+font-size:24px;
+cursor:pointer;
+}
+
+.cart h2{
+font-family:'Playfair Display',serif;
+margin-bottom:20px;
+}
+
+.cart-item{
+border-bottom:1px solid #eee;
+padding:12px 0;
+}
+
+.total{
+font-size:22px;
+font-weight:700;
+margin:20px 0;
+}
+
+select,input{
+width:100%;
+padding:12px;
+margin:8px 0;
+border:1px solid #ccc;
+border-radius:8px;
+}
+
+.cart button{
+width:100%;
+padding:12px;
+border:none;
+margin-top:10px;
+border-radius:30px;
+cursor:pointer;
+}
+
+.keep{
+background:var(--brown);
+color:#fff;
+}
+
+.pay{
+background:green;
+color:#fff;
+}
+
+/* FOOTER */
+footer{
+background:var(--brown);
+color:#fff;
+text-align:center;
+padding:30px;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+nav ul{display:none;}
+.hero h1{font-size:42px;}
+.cart{width:100%;right:-100%;}
+} 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+footer{
+  background:linear-gradient(135deg,#c9a66b,#fff,#eff1578a);
+  color:#ddd;
+  padding:60px 40px 20px;
+}
+.footer-container{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:30px;
+  margin-bottom:30px;
+  border-bottom:1px solid #444;
+  padding-bottom:30px;
+}
+footer img{width:120px;margin-bottom:15px;}
+footer h3{color:#fff;margin-bottom:15px;font-size:18px;}
+footer p{line-height:1.7;color:#bbb;font-size:15px;}
+footer a{
+  display:block;
+  color:#aaa;
+  margin:6px 0;
+  text-decoration:none;
+  transition:0.3s;
+}
+footer a:hover{color:#00c8ff; transform:translateX(5px);}
+
+/* Divider (vertical lines between columns) */
+.footer-container > div{
+  padding:0 20px;
+  border-right:1px solid #444;
+}
+.footer-container > div:last-child{
+  border-right:none;
+}
+
+/* Newsletter */
+.newsletter input{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:30px;
+  outline:none;
+  margin-bottom:10px;
+}
+.newsletter button{
+  padding:12px 20px;
+  background:#00c8ff;
+  color:#fff;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  transition:0.3s;
+}
+.newsletter button:hover{background:#0088cc;}
+
+/* Social icons */
+.social{
+  display:flex;
+  gap:10px;
+  margin-top:10px;
+}
+.social a{
+  width:35px;
+  height:35px;
+  background:#444;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-size:18px;
+  transition:0.3s;
+}
+.social a:hover{background:#00c8ff;transform:scale(1.1);}
+
+/* Bottom bar */
+.footer-bottom{
+  text-align:center;
+  padding-top:15px;
+  color:#888;
+  font-size:14px;
+} 
+
+
+
+
+
+
+
+.search-container{
+display:flex;
+justify-content:center;
+gap:10px;
+margin-top:20px;
+}
+
+.search-container input{
+width:50px;
+padding:13px;
+border:none;
+border-radius:10px;
+outline:none;
+}
+
+.search-container button{
+padding:3px  5px;
+background:#0f9d58;
+color:white;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="logo">JESIAFA</div>
+
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#tops">Latest Tops</a></li>
+<li><a href="#shoes">Latest Shoes</a></li>
+<li><a href="#bags">Latest Bags</a></li>
+<li><a href="#hoodies">Latest Hoodies</a></li>
+</ul>
+<div class="search-container">
+    <input type="text"
+id="searchInput"
+placeholder="Search our lukery brand and clothes"
+onkeyup="searchLand()">
+   
+</div>
+<button class="cart-btn" onclick="openCart()">🛒 Cart (<span id="count">0</span>)</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+
+<div class="slide active" style="background-image:url('fasion/download (21).jpg')"></div>
+<div class="slide" style="background-image:url('fasion/2pcs_Set Boys Astronaut Space Glow-In-The-Dark Print Hooded Sweatshirt & Pants Outfit, Spring_Autumn.jpg')"></div>
+<div class="slide" style="background-image:url('fasion/aaa832f9-c712-4992-a94b-60a53e256819.jpeg')"></div>
+<div class="slide" style="background-image:url('fasion/Garota Adolescente Gráfica Letra Vestido Cami & Capuz Crop Super.jpg')"></div>
+<div class="slide" style="background-image:url('fasion/download (19).jpg')"></div>
+<div class="slide" style="background-image:url('fasion/96edbf8f-f47a-4361-b51c-1a91d0b78397.jpg')"></div>
+<div class="slide" style="background-image:url('fasion/609c4af8-627d-489f-aaba-481e9d488ae4.jpg')"></div>
+<div class="slide" style="background-image:url('fasion/Ya disponible la preventa de 31Hats 😍Class of ThirtyOne🏀_Aparta vía DM con $500 🫵.jpg')"></div>
+
+
+
+<div class="hero-content">
+<h1>Luxury Redefined</h1>
+<p>Elegance in every stitch</p>
+<button onclick="document.getElementById('tops').scrollIntoView()">Shop Now</button>
+</div>
+
+</section>
+
+<!-- TOPS -->
+<div class="title" id="tops"><h2>Latest Tops</h2></div>
+<section class="products">
+
+<div class="card">
+<img src="fasion/Blackdy.jpg">
+<div class="info">
+<h3>Signature Top</h3>
+<p class="price">₦1,000</p>
+<button onclick="addCart('Signature Top',1000)">Add to Cart</button>
+</div>
+</div>
+
+<div class="card">
+<img src="fasion/Camiseta Casual Masculina com Gola Redonda, Manga Curta, Estampa de Letras e Números, Verão.jpg">
+<div class="info">
+<h3>Luxury Tee</h3>
+<p class="price">₦1,000</p>
+<button onclick="addCart('Luxury Tee',1000)">Add to Cart</button>
+</div>
+</div> 
+
+
+
+<div class="card">
+<img src="fasion/download (6).jpg">
+<div class="info">
+<h3>Signature Top</h3>
+<p class="price">₦15,000</p>
+<button onclick="addCart('Signature Top',15000)">Add to Cart</button>
+</div>
+</div>
+
+<div class="card">
+<img src="fasion/hhhhhhhhhhhhhhhhhhhhhhhhhh.jpeg">
+<div class="info">
+<h3>Luxury Tee</h3>
+<p class="price">₦12,000</p>
+<button onclick="addCart('Luxury Tee',12000)">Add to Cart</button>
+</div>
+</div>
+
+</section>
+
+<!-- SHOES -->
+<div class="title" id="shoes"><h2>Latest Shoes</h2></div>
+<section class="products">
+
+<div class="card">
+<img src="fasion/download (7).jpg">
+<div class="info">
+<h3>Classic Sneakers</h3>
+<p class="price">₦28,000</p>
+<button onclick="addCart('Classic Sneakers',28000)">Add to Cart</button>
+</div>
+</div>
+
+<div class="card">
+<img src="fasion/download (8).jpg">
+<div class="info">
+<h3>Modern Trainers</h3>
+<p class="price">₦30,000</p>
+<button onclick="addCart('Modern Trainers',30000)">Add to Cart</button>
+</div>
+</div> 
+
+
+
+<div class="card">
+<img src="fasion/bdbb8d2a-beb3-4986-a867-2b0d3fb981c1.jpg">
+<div class="info">
+<h3>Air jorden</h3>
+<p class="price">₦28,000</p>
+<button onclick="addCart('Classic Sneakers',28000)">Add to Cart</button>
+</div>
+</div>
+
+<div class="card">
+<img src="fasion/96edbf8f-f47a-4361-b51c-1a91d0b78397.jpg">
+<div class="info">
+<h3>Modern Trainers</h3>
+<p class="price">₦30,000</p>
+<button onclick="addCart('Modern Trainers',30000)">Add to Cart</button>
+</div>
+</div>
+
+</section>
+
+<!-- BAGS -->
+<div class="title" id="bags"><h2>Latest Bags</h2></div>
+<section class="products">
+
+<div class="card">
+<img src="fasion/330d64d5-04cd-4a95-aa5f-500a898cb3a6.jpg">
+<div class="info">
+<h3>Leather Bag</h3>
+<p class="price">₦24,000</p>
+<button onclick="addCart('Leather Bag',24000)">Add to Cart</button>
+</div>
+</div>
+
+<div class="card">
+<img src="fasion/609c4af8-627d-489f-aaba-481e9d488ae4.jpg">
+<div class="info">
+<h3>Luxury Handbag</h3>
+<p class="price">₦26,000</p>
+<button onclick="addCart('Luxury Handbag',26000)">Add to Cart</button>
+</div>
+</div> 
+
+
+
+
+
+<div class="card">
+<img src="fasion/a3331303-4d76-40e2-98fa-21f2054a014b.jpg">
+<div class="info">
+<h3>princes cary</h3>
+<p class="price">₦24,000</p>
+<button onclick="addCart('Leather Bag',24000)">Add to Cart</button>
+</div>
+</div>
+
+<div class="card">
+<img src="fasion/Mochilas de mujer estilo retro Oxford, diseñador….jpg">
+<div class="info">
+<h3>Blak luxery</h3>
+<p class="price">₦26,000</p>
+<button onclick="addCart('Luxury Handbag',26000)">Add to Cart</button>
+</div>
+</div>
+
+</section> 
+<!-- BAGS -->
+<div class="title" id="bags"><h2>Latest watches</h2></div>
+<section class="products">
+
+<div class="card">
+<img src="fasion/download (19).jpg">
+<div class="info">
+<h3>digital watch</h3>
+<p class="price">₦24,000</p>
+<button onclick="addCart('Leather Bag',24000)">Add to Cart</button>
+</div>
+</div>
+
+<div class="card">
+<img src="fasion/download (18).jpg">
+<div class="info">
+<h3>back to school watch</h3>
+<p class="price">₦26,000</p>
+<button onclick="addCart('Luxury Handbag',26000)">Add to Cart</button>
+</div>
+</div> 
+
+
+
+
+
+<div class="card">
+<img src="fasion/Armband med överfallslarm, Safe by Gaia.jpg">
+<div class="info">
+<h3>ultra smart watch</h3>
+<p class="price">₦24,000</p>
+<button onclick="addCart('Leather Bag',24000)">Add to Cart</button>
+</div>
+</div>
+
+<div class="card">
+<img src="fasion/download (17).jpg">
+<div class="info">
+<h3>back to school watch</h3>
+<p class="price">₦26,000</p>
+<button onclick="addCart('Luxury Handbag',26000)">Add to Cart</button>
+</div>
+</div>
+
+</section>
+
+<!-- HOODIES -->
+<div class="title" id="hoodies"><h2>Latest Hoodies</h2></div>
+<section class="products">
+
+<div class="card">
+<img src="fasion/Heren Letter Grafische Kangoeroezak Trekkoord Thermische Hoodie, Herfst_Winter, Top met Lange Mouwen.jpg">
+<div class="info">
+<h3>Graye hodie</h3>
+<p class="price">₦20,000</p>
+<button onclick="addCart('Brown Hoodie',20000)">Add to Cart</button>
+</div>
+</div>
+
+<div class="card">
+<img src="fasion/£15,49.jpg">
+<div class="info">
+<h3>Premium Hoodie</h3>
+<p class="price">₦23,000</p>
+<button onclick="addCart('Premium Hoodie',23000)">Add to Cart</button>
+</div>
+</div>
+
+
+
+
+<div class="card">
+<img src="fasion/download (11).jpg">
+<div class="info">
+<h3>Brown Hoodie</h3>
+<p class="price">₦20,000</p>
+<button onclick="addCart('Brown Hoodie',20000)">Add to Cart</button>
+</div>
+</div>
+
+<div class="card">
+<img src="fasion/download (10).jpg">
+<div class="info">
+<h3>silver hodie</h3>
+<p class="price">₦23,000</p>
+<button onclick="addCart('Premium Hoodie',23000)">Add to Cart</button>
+</div>
+</div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- oDER-->
+<div class="title" id="ODER"><h2>ODER and get created</h2></div>
+<section class="products">
+
+<div class="card">
+<img src="fasion/download (22).jpg">
+<div class="info">
+<h3>Dark blue dimond two pice</h3>
+<p class="price">₦20,000</p>
+<button onclick="addCart('Brown Hoodie',20000)">Add to Cart</button>
+</div>
+</div>
+
+<div class="card">
+<img src="fasion/download (21).jpg">
+<div class="info">
+<h3>Dragon roch two pice</h3>
+<p class="price">₦23,000</p>
+<button onclick="addCart('Premium Hoodie',23000)">Add to Cart</button>
+</div>
+</div>
+
+
+
+
+<div class="card">
+<img src="fasion/aaa832f9-c712-4992-a94b-60a53e256819.jpeg">
+<div class="info">
+<h3>cyber combo</h3>
+<p class="price">₦20,000</p>
+<button onclick="addCart('Brown Hoodie',20000)">Add to Cart</button>
+</div>
+</div>
+
+<div class="card">
+<img src="fasion/Men's Round Neck Sleeveless Letter Print Casual….jpg">
+<div class="info">
+<h3>player</h3>
+<p class="price">₦23,000</p>
+<button onclick="addCart('Premium Hoodie',23000)">Add to Cart</button>
+</div>
+</div>
+</section>
+<!-- CART -->
+<div class="cart" id="cart">
+<span class="close" onclick="closeCart()">✖</span>
+<h2>Your Cart</h2>
+
+<div id="items"></div>
+
+<div class="total">Total ₦<span id="total">0</span></div>
+
+<select>
+<option>Choose Payment Method</option>
+<option>Card Payment</option>
+<option>Bank Transfer</option>
+<option>Cash on Delivery</option>
+</select>
+
+<input type="text" placeholder="Card Number">
+<input type="text" placeholder="MM/YY">
+<input type="text" placeholder="CVV">
+
+<button class="keep" onclick="closeCart()">Keep Shopping</button>
+<button class="pay">Pay Now</button>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+<footer>
+  <div class="footer-container">
+    <div>
+      <div class="logo">JESIAFA</div>
+      <p>We provide modern Fassion styles .</p>
+      <div class="social">
+        <a href="#">🌐</a>
+        <a href="#">🐦</a>
+        <a href="#">📘</a>
+        <a href="#">▶️</a>
+      </div>
+    </div>
+
+    <div>
+      <h3>Company</h3>
+      <a href="#">About Us</a>
+      <a href="#">Careers</a>
+      <a href="#">Blog</a>
+      <a href="#">Press</a>
+    </div>
+
+    <div>
+      <h3>Support</h3>
+      <a href="#">Help Center</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Contact Us</a>
+    </div>
+
+    <div class="newsletter">
+      <h3>Newsletter</h3>
+      <p>Subscribe to get the latest updates.</p>
+      <input type="email" placeholder="serch some clothes">
+      <button>Subscribe</button>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    © 2025 Your Company. All Rights Reserved.
+  </div>
+</footer>
+
+
+
+<script>
+/* HERO SLIDER */
+let slides=document.querySelectorAll(".slide");
+let current=0;
+
+setInterval(()=>{
+slides[current].classList.remove("active");
+current=(current+1)%slides.length;
+slides[current].classList.add("active");
+},4000);
+
+/* CART */
+let total=0;
+let count=0;
+
+function addCart(name,price){
+document.getElementById("items").innerHTML += `
+<div class="cart-item">
+<strong>${name}</strong><br>₦${price}
+</div>`;
+
+total += price;
+count++;
+
+document.getElementById("total").innerText=total;
+document.getElementById("count").innerText=count;
+}
+
+function openCart(){
+document.getElementById("cart").classList.add("show");
+}
+
+function closeCart(){
+document.getElementById("cart").classList.remove("show");
+} 
+
+
+
+
+
+
+
+
+function searchLand(){
+
+let input =
+document.getElementById("searchInput")
+.value.toLowerCase();
+
+let cards =
+document.querySelectorAll(".card");
+
+cards.forEach(card=>{
+
+let text =
+card.innerText.toLowerCase();
+
+if(text.includes(input)){
+card.style.display="block";
+}else{
+card.style.display="none";
+}
+
+});
+
+}
+</script>
+
+</body>
+</html>

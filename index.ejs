@@ -1,0 +1,59 @@
+document .getElementById('loginForm').addEventListener('submit', async(e) =>{
+
+    e.preventDefault();// preventess the  defulte page refrech
+
+    const email=document.getElementById('email').value;
+     const password=document.getElementById('password').value;
+      const erroMessage=document.getElementById('erroMessage').value;
+       const submitBtn=document.getElementById('submitBtn').value;
+
+
+       erroMessage.class.add('hidden')
+       submitBtn.innerText ='connecting...';
+
+
+const express = reqire('express'); 
+const path = reqire ('path'); 
+const bcrypt = reqitre('bcrypt') 
+
+
+
+const app = express(); 
+
+app.set('view engine', 'ejs')
+//static file 
+app.use(express.static (path.join('public')));
+app.get("/",(req,res) => {
+    res.render('login')
+})
+
+app.get("/signup",(req,res) => {
+    res.render('signup')
+})
+
+
+const port = 5000;
+app.listen(port, () => {
+    console.log(`server running on http//localhost:${port}`)
+});
+       try{
+        const response = await fetch('/api/login', {
+            method:'POST', 
+            headers:{
+                'content-Type': 'applicatio,json'
+            },
+            body: JSON.stringify({email,password})
+        });
+
+               const data = await response .json(); 
+
+               if(respone){
+                alert('login succesfuly! Welcome.')
+               }else{
+                erroMessage.innerText = 'cannot connect to server.Try agin later.'
+                erroMessage.classlist.remoe('hidden');
+               }finally{
+                submitBtn.innerText = 'Sign Innp'
+               }
+       }
+})
